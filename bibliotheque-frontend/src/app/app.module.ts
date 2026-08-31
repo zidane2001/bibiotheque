@@ -25,6 +25,8 @@ import { ForbiddenComponent } from './forbidden/forbidden.component';
 import { BorrowBookComponent } from './borrow-book/borrow-book.component';
 import { ReturnBookComponent } from './return-book/return-book.component';
 import { ReservationsComponent } from './reservations/reservations.component';
+import { ReservationListComponent } from './reservation-list/reservation-list.component';
+import { ReservationFormComponent } from './reservation-form/reservation-form.component';
 
 @NgModule({
   declarations: [
@@ -45,6 +47,8 @@ import { ReservationsComponent } from './reservations/reservations.component';
     BorrowBookComponent,
     ReturnBookComponent,
     ReservationsComponent,
+    ReservationListComponent,
+    ReservationFormComponent,
   ],
   imports: [
     BrowserModule,

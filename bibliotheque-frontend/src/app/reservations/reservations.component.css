@@ -1,12 +1,10 @@
-.card {
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-}
-
-.table th {
-  white-space: nowrap;
-}
-
 .spinner-border {
   width: 3rem;
   height: 3rem;
+}
+
+@media (max-width: 768px) {
+  h2 {
+    font-size: 1.3rem;
+  }
 }

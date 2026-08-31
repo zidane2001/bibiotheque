@@ -3,7 +3,6 @@ import { ReservationService } from '../_service/reservation.service';
 import { BooksService } from '../_service/books.service';
 import { UsersService } from '../_service/users.service';
 import { Reservation } from '../_model/reservation';
-import { ReservationRequest } from '../_model/reservation-request';
 import { Books } from '../_model/books';
 import { Users } from '../_model/users';
 
@@ -25,12 +24,13 @@ export class ReservationsComponent implements OnInit {
   books: Books[] = [];
   users: Users[] = [];
 
-  // --- Formulaire de création ---
-  selectedBookId: number | null = null;
-  selectedAdherentId: number | null = null;
+  // --- Formulaire ---
   formError: string = '';
   formSuccess: string = '';
   submitting: boolean = false;
+
+  // --- Annulation ---
+  annulationError: string = '';
 
   // --- Statuts ---
   statuts: string[] = ['EN_ATTENTE', 'DISPONIBLE', 'ANNULEE', 'EXPIREE', 'HONOREE'];
@@ -79,7 +79,6 @@ export class ReservationsComponent implements OnInit {
   loadUsers(): void {
     this.usersService.getUsersList().subscribe({
       next: (data) => this.users = data.filter(u => {
-        // Filtrer pour n'avoir que les adhérents (rôle User), pas admin
         return u.role && u.role.some((r: any) => r.roleName === 'User');
       }),
       error: () => {}
@@ -96,34 +95,22 @@ export class ReservationsComponent implements OnInit {
     }
   }
 
-  onFilterChange(): void {
+  onFilterChange(statut: string): void {
+    this.statutFilter = statut;
     this.applyFilter();
   }
 
   // ==================== CRÉATION ====================
 
-  isFormValid(): boolean {
-    return this.selectedBookId !== null && this.selectedAdherentId !== null;
-  }
-
-  createReservation(): void {
-    if (!this.isFormValid()) return;
-
+  onSubmitForm(data: { livreId: number; adherentId: number }): void {
     this.submitting = true;
     this.formError = '';
     this.formSuccess = '';
 
-    const request: ReservationRequest = {
-      livreId: this.selectedBookId!,
-      adherentId: this.selectedAdherentId!
-    };
-
-    this.reservationService.createReservation(request).subscribe({
+    this.reservationService.createReservation(data).subscribe({
       next: (res) => {
         this.formSuccess = 'Réservation créée avec succès (statut : ' + res.statut + ')';
         this.submitting = false;
-        this.selectedBookId = null;
-        this.selectedAdherentId = null;
         this.loadReservations();
       },
       error: (err) => {
@@ -147,7 +134,7 @@ export class ReservationsComponent implements OnInit {
 
   // ==================== ANNULATION ====================
 
-  annulerReservation(reservation: Reservation): void {
+  onAnnuler(reservation: Reservation): void {
     const confirmation = confirm(
       'Voulez-vous vraiment annuler la réservation du livre "' + reservation.livreNom + '" ?'
     );
@@ -155,7 +142,7 @@ export class ReservationsComponent implements OnInit {
 
     this.reservationService.annulerReservation(reservation.id).subscribe({
       next: (updated) => {
-        // Mettre à jour dans la liste
+        this.annulationError = '';
         const index = this.reservations.findIndex(r => r.id === updated.id);
         if (index !== -1) {
           this.reservations[index] = updated;
@@ -163,45 +150,12 @@ export class ReservationsComponent implements OnInit {
         this.applyFilter();
       },
       error: (err) => {
-        const msg = err.error?.message || 'Erreur lors de l\'annulation.';
-        alert(msg);
+        if (err.error && err.error.message) {
+          this.annulationError = err.error.message;
+        } else {
+          this.annulationError = 'Erreur lors de l\'annulation.';
+        }
       }
-    });
-  }
-
-  canAnnuler(statut: string): boolean {
-    return statut === 'EN_ATTENTE' || statut === 'DISPONIBLE';
-  }
-
-  // ==================== UTILITAIRES ====================
-
-  getStatutBadgeClass(statut: string): string {
-    switch (statut) {
-      case 'EN_ATTENTE': return 'badge bg-warning text-dark';
-      case 'DISPONIBLE': return 'badge bg-success';
-      case 'ANNULEE': return 'badge bg-secondary';
-      case 'EXPIREE': return 'badge bg-danger';
-      case 'HONOREE': return 'badge bg-info';
-      default: return 'badge bg-dark';
-    }
-  }
-
-  getStatutLabel(statut: string): string {
-    switch (statut) {
-      case 'EN_ATTENTE': return 'En attente';
-      case 'DISPONIBLE': return 'Disponible';
-      case 'ANNULEE': return 'Annulée';
-      case 'EXPIREE': return 'Expirée';
-      case 'HONOREE': return 'Honorée';
-      default: return statut;
-    }
-  }
-
-  formatDate(date: Date): string {
-    if (!date) return '-';
-    return new Date(date).toLocaleDateString('fr-FR', {
-      day: '2-digit', month: '2-digit', year: 'numeric',
-      hour: '2-digit', minute: '2-digit'
     });
   }
 }
