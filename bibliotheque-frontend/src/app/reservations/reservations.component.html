@@ -1,0 +1,32 @@
+<div class="container-fluid">
+  <h2 class="mb-4">Gestion des Réservations</h2>
+
+  <!-- Erreur annulation -->
+  <div *ngIf="annulationError" class="alert alert-warning alert-dismissible fade show" role="alert">
+    {{ annulationError }}
+    <button type="button" class="btn-close" (click)="annulationError = ''"></button>
+  </div>
+
+  <!-- Composant formulaire -->
+  <app-reservation-form
+    [books]="books"
+    [users]="users"
+    [submitting]="submitting"
+    [formError]="formError"
+    [formSuccess]="formSuccess"
+    (submitForm)="onSubmitForm($event)">
+  </app-reservation-form>
+
+  <!-- Composant liste -->
+  <app-reservation-list
+    [reservations]="reservations"
+    [filteredReservations]="filteredReservations"
+    [loading]="loading"
+    [error]="error"
+    [statutFilter]="statutFilter"
+    [statuts]="statuts"
+    (filterChange)="onFilterChange($event)"
+    (annuler)="onAnnuler($event)"
+    (retry)="loadReservations()">
+  </app-reservation-list>
+</div>

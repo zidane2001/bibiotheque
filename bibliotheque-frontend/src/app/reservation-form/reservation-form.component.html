@@ -1,0 +1,43 @@
+<div class="card mb-4">
+  <div class="card-header bg-primary text-white">
+    <h5 class="mb-0">Nouvelle Réservation</h5>
+  </div>
+  <div class="card-body">
+    <div class="row g-3">
+      <div class="col-12 col-md-4">
+        <label for="livreSelect" class="form-label">Livre</label>
+        <select id="livreSelect" class="form-select" [(ngModel)]="selectedBookId">
+          <option [ngValue]="null" disabled>-- Sélectionnez un livre --</option>
+          <option *ngFor="let book of books" [ngValue]="book.bookId">
+            {{ book.bookName }} ({{ book.bookAuthor }})
+          </option>
+        </select>
+      </div>
+      <div class="col-12 col-md-4">
+        <label for="adherentSelect" class="form-label">Adhérent</label>
+        <select id="adherentSelect" class="form-select" [(ngModel)]="selectedAdherentId">
+          <option [ngValue]="null" disabled>-- Sélectionnez un adhérent --</option>
+          <option *ngFor="let user of users" [ngValue]="user.userId">
+            {{ user.name }} ({{ user.username }})
+          </option>
+        </select>
+      </div>
+      <div class="col-12 col-md-4 d-flex align-items-end">
+        <button class="btn btn-primary w-100"
+                [disabled]="!isFormValid() || submitting"
+                (click)="onSubmit()">
+          <span *ngIf="submitting" class="spinner-border spinner-border-sm me-1"></span>
+          {{ submitting ? 'Création...' : 'Créer la réservation' }}
+        </button>
+      </div>
+    </div>
+
+    <!-- Messages d'erreur/succès -->
+    <div *ngIf="formError" class="alert alert-danger mt-3" role="alert">
+      <strong>Erreur :</strong> {{ formError }}
+    </div>
+    <div *ngIf="formSuccess" class="alert alert-success mt-3" role="alert">
+      {{ formSuccess }}
+    </div>
+  </div>
+</div>

@@ -1,0 +1,14 @@
+.spinner-border {
+  width: 1rem;
+  height: 1rem;
+}
+
+@media (max-width: 768px) {
+  .row.g-3 > [class*='col-'] {
+    margin-bottom: 10px;
+  }
+
+  .form-select {
+    font-size: 0.95rem;
+  }
+}

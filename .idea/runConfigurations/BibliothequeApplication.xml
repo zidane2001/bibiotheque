@@ -1,0 +1,11 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="BibliothequeApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
+    <module name="bibliotheque" />
+    <option name="SPRING_BOOT_MAIN_CLASS" value="com.ibizabroker.bibliotheque.BibliothequeApplication" />
+    <option name="ENVIRONMENT_VARIABLES" value="SPRING_DATASOURCE_URL=jdbc:postgresql://localhost:5433/bibliotheque;SPRING_DATASOURCE_USERNAME=bibliotheque;SPRING_DATASOURCE_PASSWORD=bibliotheque;SPRING_JPA_PROPERTIES_HIBERNATE_DIALECT=org.hibernate.dialect.PostgreSQLDialect" />
+    <option name="ALTERNATIVE_JRE_PATH" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>
